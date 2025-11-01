@@ -1,0 +1,70 @@
+---
+import { config, library, icon } from "@fortawesome/fontawesome-svg-core";
+
+import {
+  faPhone,
+  faMapMarkerAlt,
+  faEnvelope,
+  faUsers,
+  faBars,
+  faHome,
+  faBuilding,
+  faCouch,
+  faTree,
+  faWarehouse,
+  faSprayCan,
+  faCheckCircle,
+  faShieldAlt,
+  faClock,
+  faDollarSign,
+  faLeaf,
+  faXmark,
+} from "@fortawesome/free-solid-svg-icons";
+
+import {
+  faGithub,
+  faLinkedin,
+  faWhatsapp,
+} from "@fortawesome/free-brands-svg-icons";
+
+config.autoAddCss = false;
+
+library.add(
+  faPhone,
+  faMapMarkerAlt,
+  faWhatsapp,
+  faEnvelope,
+  faUsers,
+  faBars,
+  faGithub,
+  faLinkedin,
+  faHome,
+  faBuilding,
+  faCouch,
+  faTree,
+  faWarehouse,
+  faSprayCan,
+  faCheckCircle,
+  faShieldAlt,
+  faClock,
+  faDollarSign,
+  faLeaf,
+  faXmark
+);
+
+const { name, prefix = "fas", class: list } = Astro.props;
+
+const iconData = icon(
+  {
+    prefix: prefix,
+    iconName: name,
+  },
+  {
+    classes: ["svg-inline--fa", list].flat(),
+  }
+);
+
+const svgHtml = iconData ? iconData.html[0] : "";
+---
+
+<Fragment set:html={svgHtml} />
